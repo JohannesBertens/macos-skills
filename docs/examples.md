@@ -18,6 +18,24 @@ State the desired result, which device or account it applies to, and anything to
 
 **Combine changes** — “Plan a reading setup with larger text on the external display, reduced motion and a weekday Focus. List anything that affects other devices before applying it.” The display scale can be per monitor, reduced motion applies more widely, and Focus may sync.
 
+## Open a PDF in Preview
+
+> Open this receipt in Preview. Keep my usual PDF app for everything else.
+
+For a trusted file, the agent can use Finder’s Open With menu once. If you say “Always open this receipt in Preview,” the agent should change only that file’s association. “Make Preview my default for PDFs” extends the request to the whole file type. Check a second PDF to verify the scope. See [Apple’s guide to choosing an app](https://support.apple.com/guide/mac-help/mh35597/mac).
+
+## Get sound back after connecting a display
+
+> I can see the slides on the projector, but I can’t hear the video. Check where the sound is going before you play anything.
+
+The agent can check the current [sound output](cli/audio.md) and whether the projector offers speakers. If you follow up with “Use my MacBook speakers,” it should check their remembered volume and mute state first. If the route is already correct, check the video app’s own output and volume. See [Apple’s sound output settings](https://support.apple.com/guide/mac-help/mchlp2256/mac).
+
+## Protect a regular writing hour
+
+> Set up a writing Focus from 9 to 10 on weekdays. Let Calendar through and keep my phone as it is.
+
+The agent should check device sharing, existing schedules and whether the app list allows or silences alerts. If sharing conflicts with your request, it should stop before changing account-wide settings. For a one-off session, say “Just for the next hour, starting now.” See [Apple’s Focus scheduling guide](https://support.apple.com/guide/mac-help/mchl613dc43f/mac).
+
 ## Plan a presentation
 
 > Mirror just the projector, use its speakers and silence alerts for an hour. Keep the laptop display available for recovery.

@@ -1,8 +1,23 @@
 # macos-skills
 
-Ask your agent to adjust your Mac in everyday language. Start with “What keeps my Mac awake?” or “Make the text on my external monitor larger and leave the laptop display alone.”
+Tell your agent what’s getting in the way. You don’t need to know the name of the setting or where Apple put it.
 
 [Read the docs](https://johannesbertens.github.io/macos-skills/) · [Installation](https://johannesbertens.github.io/macos-skills/install.html) · [Command reference](https://johannesbertens.github.io/macos-skills/cli/) · [Troubleshooting](https://johannesbertens.github.io/macos-skills/help.html)
+
+## What can I ask?
+
+- “What’s keeping my Mac awake? Just tell me, don’t quit anything.”
+- “My PDFs keep opening in the browser. Make Preview the default for PDF files.”
+- “Open new Finder windows in Downloads instead of Recents.”
+- “I plugged in a monitor and lost sound. Switch back to my MacBook speakers.”
+- “My second screen is on the left, but I have to move the pointer right to reach it. Fix that.”
+- “Let me tap the trackpad to click. Keep my scrolling direction the same.”
+- “Hide message previews when my Mac is locked. I still want to see that a message arrived.”
+- “I need an hour to write. Silence notifications on this Mac and leave my phone alone.”
+
+Start with “Show me what you’d change first” for a preview. After a change, try “What did you verify?” or “Put it back the way it was.”
+
+You can also describe a whole setup in one request.
 
 ![Nordic Night with a moonlit mountain lake spanning three displays](docs/nordic-dark.png)
 
