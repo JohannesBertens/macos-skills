@@ -1,6 +1,6 @@
 ---
 name: macos
-description: Help someone configure, inspect, troubleshoot or undo changes on their Mac. Use for macOS System Settings, macos-appearance CLI, full desktop themes, terminal themes, Kitty, Ghostty, cmux, Apple Terminal, iTerm2, Warp, WezTerm, wallpaper sizing, animated desktop introductions, portable themes, panoramic wallpaper, adaptive HEIC, palette extraction, Liquid Glass, Finder, Dock, defaults, installing or removing apps, macos-power CLI, battery, sleep, wake schedules and power profiles, moving windows between monitors, undoing window moves, tiling apps side by side, display profiles, macos-display CLI, monitor mirroring and extension, resolution, scaling, refresh rate, brightness, rotation, HDR, keyboard, mouse, trackpad, notifications, Focus, accessibility, Wi-Fi, DNS, audio, disk cleanup and setups spanning multiple settings.
+description: Help someone configure, inspect, troubleshoot or undo changes on their Mac. Use for macOS System Settings, macos-appearance CLI, full desktop themes, terminal themes, Kitty, Ghostty, cmux, Apple Terminal, iTerm2, Warp, WezTerm, wallpaper sizing, animated desktop introductions, portable themes, panoramic wallpaper, adaptive HEIC, palette extraction, Liquid Glass, Finder, Dock, defaults, macos-preferences, app inventory, installing, updating or removing apps, Homebrew, macos-apps, macos-power CLI, battery, sleep, wake schedules and power profiles, moving windows between monitors, undoing window moves, tiling apps side by side, window layouts, macos-windows, display profiles, macos-display CLI, monitor mirroring and extension, resolution, scaling, refresh rate, brightness, rotation, HDR, keyboard, mouse, trackpad, macos-input, notifications, Focus, accessibility, Wi-Fi, DNS, audio, microphone, macos-audio, disk usage, cleanup plans, macos-storage and setups spanning multiple settings.
 ---
 
 # Manage a Mac
@@ -12,17 +12,17 @@ Handle the user's goal as one request. Select the relevant guides yourself. Read
 | Desired effect | Guide |
 | --- | --- |
 | Design, preview, share or undo themes, change wallpaper, colors, Dark mode or screen saver | [Appearance](references/appearance.md) |
-| Install, upgrade or remove software | [Apps](references/apps.md) |
 | Inspect energy use, sleep blockers and history, set timers, schedule wake, restore power profiles or stay awake | [Power](references/power.md) |
-| Change Finder, Dock, default apps or preference keys | [Preferences](references/preferences.md) |
-| Tile, stack, resize or move app windows between screens | [Windows](references/windows.md) |
+| Inspect, save or restore Finder and Dock settings, change default apps | [Preferences](references/preferences.md) |
+| Inventory apps, check ownership, install, upgrade or remove software | [Apps](references/apps.md) |
+| Tile, stack, resize or move app windows between screens, restore window layouts | [Windows](references/windows.md) |
 | Identify a monitor, mirror, extend, arrange, rotate, scale or change picture settings | [Displays](references/displays.md) |
-| Adjust typing, shortcuts, clicks, tracking or gestures | [Input](references/input.md) |
+| Inspect input devices, adjust repeat, shortcuts, scrolling, tracking or gestures | [Input](references/input.md) |
 | Silence a specific app, hide previews or schedule Focus | [Notifications](references/notifications.md) |
 | Magnify temporarily, improve contrast, enable captions or assist interaction | [Accessibility](references/accessibility.md) |
 | Join Wi-Fi or change DNS, addressing or proxies | [Network](references/network.md) |
-| Route sound, select a mic or change system volume | [Audio](references/audio.md) |
-| Measure disk usage, clean up or manage local cloud copies | [Storage](references/storage.md) |
+| Route media or alerts, select a mic, adjust gain, volume or mute | [Audio](references/audio.md) |
+| Measure disk usage, rank cleanup candidates or manage local cloud copies | [Storage](references/storage.md) |
 
 For appearance requests, use the bundled macos-appearance CLI. Preview design requests without applying them. Keep individual wallpaper edits scoped to the requested screen and require explicit app choices.
 
@@ -31,6 +31,12 @@ Before generating any panoramic artwork, read [Panorama sizing](references/appea
 For complete theme requests, follow the [full theme template](references/appearance.md#full-theme-template). Derive the design from the requested theme and user preferences. Preview the package and wait for approval before applying.
 
 For power requests, use the Power guide and bundled macos-power CLI. Keep temporary wake assertions separate from saved timers. Reserve immediate sleep for explicit requests. Power profiles and display profiles use separate stores and undo histories.
+
+For individual Finder and Dock settings, use macos-preferences. Check absent overrides in the UI. Let Appearance own any shared Dock setting in a theme. Recheck usable screen areas after Dock changes before arranging windows with macos-windows. Its profiles refer to specific open windows.
+
+Use macos-apps for local inventory and one confirmed Homebrew cask at a time. Follow the owning channel for other apps. For storage audits use macos-storage on an agreed local directory. Its plans only rank files for review. Keep named files and app inventories private.
+
+Use macos-input for account-wide typing and pointer settings. Confirm device scope before changing shared controls. Use the selected keyboard’s Modifier Keys panel for a device-specific remap. For sound, use macos-audio to distinguish input, media output and alerts. Preserve mute and recheck devices after connecting a display or switching Bluetooth routes.
 
 ## Screen requests
 

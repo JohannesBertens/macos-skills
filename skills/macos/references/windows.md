@@ -6,6 +6,39 @@ For “stack these apps next to each other”, use equal left and right halves. 
 
 If the user rules out desktop automation, skip menu actions and provide manual steps unless the host has an authorized window-management API. Never launch another terminal to bypass an access restriction.
 
+## Plan precise frames with macos-windows
+
+Use the bundled [macos-windows](../scripts/macos-windows) for explicit frames, several named windows or a layout to restore later. Run as the desktop user with Swift from Xcode Command Line Tools. The [native helper](../scripts/windows-native.swift) uses Core Graphics and Accessibility. Even a frame preview needs permission to inspect window controls. Respect app restrictions and use the menu procedures below when exact placement is unavailable or the user wants macOS tiling behavior.
+
+Run these examples from the installed skill folder. Start with `scripts/macos-windows capabilities` and `scripts/macos-windows status`. Keep output private. Status lists display bounds, usable areas and candidate windows in front-to-back order, with temporary IDs, app bundle IDs and frames. It omits titles. A panel can appear among candidates and an app can be absent. Match the user's intended windows before planning, including whether two distinct apps are needed. Do not select by list position alone.
+
+Replace the sample IDs with fresh ones. Each line is a separate preview.
+
+```sh
+scripts/macos-windows move 101-21 --display 2 --dry-run
+scripts/macos-windows resize 101-21 900 600 --dry-run
+scripts/macos-windows tile columns 101-21 202-42 --display main --dry-run
+scripts/macos-windows tile rows 101-21 202-42 --dry-run
+scripts/macos-windows tile grid 101-21 202-42 303-63 --display main --dry-run
+scripts/macos-windows tile top-right 101-21 --dry-run
+```
+
+- Coordinates use logical points from the main screen's top left. Right and down are positive. Negative positions are normal. The largest intersection determines the current display. Resolve ties and physical monitor labels before acting. Use `main` or the current numeric display ID. Never infer direction from an ID.
+- A move centers the window at its existing size on another display. Moving to its current display does nothing. Resize keeps the top left where possible and shifts just enough to fit. An oversized target stops the plan.
+- One window supports `left`, `right`, `top`, `bottom`, four hyphenated corners, `center` and `fill`. Columns run left to right, rows top to bottom and grids fill by row, leaving unused cells empty. Use 2–16 distinct IDs for groups. Specify one display when the windows start on different screens. Tiles share the usable area without extra margins. They do not change global tiling settings or enter Split View.
+
+Review the before and after frames. For an authorized edit, remove `--dry-run` from the chosen command. The command replans against current state. Stop if the targets changed. An exact Accessibility match within the selected app is required. Identical frames, unreadable full-screen state, minimized windows, unsupported controls or denied access can prevent placement. For access issues, let the user review System Settings → Privacy & Security → Accessibility. Skip the blocked operation unless access is available.
+
+Check `PASS` and refresh status after animations settle. Compare every selected frame and monitor. Frame read-back cannot establish focus, occlusion, Space membership or whether app content is usable. Check those separately if requested. On `UNCHANGED`, leave the previous undo record alone.
+
+### Save and restore selected windows
+
+Use `scripts/macos-windows profile save writing 101-21 202-42` to capture just those frames before a multi-step change. Choose a fresh local name using letters, digits, hyphens and underscores. List with `scripts/macos-windows profile list`. Preview with `scripts/macos-windows profile restore writing --dry-run`. A profile deliberately replaces current positions, so confirm that any intervening moves should be discarded. Apply by removing the preview flag. Profiles require the same open windows, app launches, screens and work areas. They cannot reopen documents or follow a relaunch.
+
+For the last verified CLI change, preview `scripts/macos-windows undo --dry-run`, check it matches the request, then use `scripts/macos-windows undo`. Undo checks all affected identities and final frames before moving any window. A subsequent change replaces the single undo record. If the screen layout has changed, reconcile it with [Displays](displays.md) before window recovery. Never change monitor settings just to satisfy an old snapshot.
+
+Keep `~/Library/Application Support/macos-windows/` private. An absolute `MACOS_WINDOWS_HOME` relocates records only. The command saves `pending.json` before editing, stops at a failed check and attempts to reverse verified steps in reverse order. A minimum size, app snapping or lost access can leave a partly changed frame. If pending data remains, stop other edits. Check no command is running, compare its before and planned frames against fresh status, and recover only confirmed targets using the menu or authorized controls. After checking recovery, move the pending file aside privately. Review any older undo record before use.
+
 ## Move one window between displays
 
 For “move Chrome to another window”, clarify display versus detaching a tab if context leaves both plausible. A display move keeps the whole window together. For “move it back”, start with the last verified move below. Skip tiling for both requests.

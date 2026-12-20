@@ -34,3 +34,11 @@ previews/
 *.zip
 *.mp4
 *.terminal
+
+# Local documentation builds
+docs/_site/
+docs/.jekyll-cache/
+docs/.bundle/
+docs/vendor/
+docs/.sass-cache/
+docs/.jekyll-metadata
