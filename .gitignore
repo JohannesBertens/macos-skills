@@ -1,0 +1,36 @@
+# macOS and local tooling
+.DS_Store
+._*
+__pycache__/
+*.py[cod]
+.ruff_cache/
+.pytest_cache/
+.venv/
+.swiftpm/
+.build/
+*.xcuserstate
+xcuserdata/
+
+# Local credentials and agent configuration
+.env
+.env.*
+!.env.example
+*.p12
+*.pfx
+*.key
+*.pem
+.agents/
+.claude/
+.codex/
+
+# Private CLI state, recovery material and local exports
+macos-appearance/
+macos-display/
+macos-power/
+backups/
+profiles/
+previews/
+*.log
+*.zip
+*.mp4
+*.terminal
