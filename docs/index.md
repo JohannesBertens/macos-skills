@@ -37,11 +37,29 @@ Some requests need System Settings or a check only you can make, such as confirm
 
 ## Preview a desktop theme
 
-![Nordic Night preview across three displays](nordic-dark.png)
+Try “Design a pixel-art panorama for my three screens. Show me the preview before applying anything.”
 
-> Design a Nordic Night desktop across my monitors. Preview both lighting modes and leave my current theme alone.
+Select a theme name to see its three-screen layout and color palette.
 
-Open the [Appearance walkthrough](cli/appearance.md) or compare [ten color studies](theme-studies.html).
+**[Binary Dusk](themes/binary-dusk-preview.png)**
+
+![A pair of suns setting over a pixel-art desert with starships overhead](themes/binary-dusk.png)
+
+> Give my three monitors one continuous desert sunset with two suns. Use Dark Mode and an orange accent.
+
+**[Spring Blossom Lake](themes/spring-blossom-lake-preview.png)**
+
+![Pink cherry trees framing a lake, a red train and a snowcapped mountain](themes/spring-blossom-lake.png)
+
+> Make a light theme with cherry blossoms around a lake. Keep the mountain in the middle and use pink accents.
+
+**[Afterlight 09](themes/afterlight-09-preview.png)**
+
+![A rainy city skyline in cyan and magenta reflected in the water](themes/afterlight-09.png)
+
+> Build a neon city at night with rain over the water. Match my terminal colors and show me a preview first.
+
+These custom themes are examples. See the [Appearance walkthrough](cli/appearance.md) to preview the bundled theme or explore [ten color studies](theme-studies.html).
 
 ## Find a task
 

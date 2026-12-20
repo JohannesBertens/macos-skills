@@ -11,9 +11,11 @@ nav_order: 1
 
 The [full theme template](https://github.com/JohannesBertens/macos-skills/blob/main/skills/macos/references/appearance.md#full-theme-template) follows your chosen design, previews it across your displays and waits for approval. Add “with [app]” for matching app colors. From a checkout without an installed skill, replace “macos” with the path to `skills/macos/SKILL.md`.
 
-Ask “Preview Nordic Night across my three displays in both light and dark. Leave my settings alone.” The bundled [macos-appearance command](https://github.com/JohannesBertens/macos-skills/blob/main/skills/macos/scripts/macos-appearance) builds a mockup using your current layout. Compare the [light version](../nordic-light.png) with the dark preview below.
+The bundled [macos-appearance command](https://github.com/JohannesBertens/macos-skills/blob/main/skills/macos/scripts/macos-appearance) builds a mockup using your current layout. [Compare three custom themes](#three-display-previews) or try the included Nordic Night theme below.
 
-![Nordic Night with a moonlit mountain lake spanning three displays](../nordic-dark.png)
+## Preview the bundled theme
+
+Ask “Preview Nordic Night across my three displays in both light and dark. Leave my settings alone.” Compare the [light](../nordic-light.png) and [dark](../nordic-dark.png) versions.
 
 Run as your desktop user with Python 3.9+ and Swift from Xcode Command Line Tools. From the checkout root, try these commands without changing the desktop.
 
@@ -61,3 +63,32 @@ Run `macos-appearance terminals list` to discover apps, then `macos-appearance t
 For **Apple Terminal**, add `--apps terminal` to preview and apply. The exported profile includes all 16 ANSI colors and defaults to **82% background opacity** (18% transparency). For a fully opaque background use `"appleTerminalOpacity": 100` in theme.json. [Import the updated profile](https://github.com/JohannesBertens/macos-skills/blob/main/skills/macos/references/appearance.md#apple-terminal-activation) in Terminal and test a new window. The CLI leaves your default and startup profiles unchanged. macOS controls the title bar and tab bar colors. See [terminal headers](https://github.com/JohannesBertens/macos-skills/blob/main/skills/macos/references/appearance.md#terminal-headers) for the options in Terminal and Kitty.
 
 Kitty can use all 256 indexed colors. Ghostty and cmux share configuration. For iTerm2, Warp and complex WezTerm configurations, follow the reported profile import or selection steps. Verification covers files, so confirm the active profile in the app. See [terminal selection and colors](https://github.com/JohannesBertens/macos-skills/blob/main/skills/macos/references/appearance.md#terminal-selection-and-colors).
+
+
+## Three-display previews
+
+These custom designs use three sample displays with the main screen in the center. Each preview shows where the panorama splits and how the palette fits the scene. The names describe past projects. To make your own, adapt a prompt below.
+
+### Binary Dusk
+
+> Give my three monitors one continuous desert sunset with two suns. Use Dark Mode and an orange accent.
+
+![A pair of suns setting over a pixel-art desert with starships overhead across three displays with matching color swatches](../themes/binary-dusk-preview.png)
+
+[View the full panorama](../themes/binary-dusk.png)
+
+### Spring Blossom Lake
+
+> Make a light theme with cherry blossoms around a lake. Keep the mountain in the middle and use pink accents.
+
+![Pink cherry trees framing a lake, a red train and a snowcapped mountain across three displays with matching color swatches](../themes/spring-blossom-lake-preview.png)
+
+[View the full panorama](../themes/spring-blossom-lake.png)
+
+### Afterlight 09
+
+> Build a neon city at night with rain over the water. Match my terminal colors and show me a preview first.
+
+![A rainy city skyline in cyan and magenta reflected in the water across three displays with matching color swatches](../themes/afterlight-09-preview.png)
+
+[View the full panorama](../themes/afterlight-09.png)

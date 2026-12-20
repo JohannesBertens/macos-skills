@@ -17,13 +17,23 @@ Tell your agent what’s getting in the way. You don’t need to know the name o
 
 Start with “Show me what you’d change first” for a preview. After a change, try “What did you verify?” or “Put it back the way it was.”
 
-You can also describe a whole setup in one request.
+## Preview a desktop theme
 
-![Nordic Night with a moonlit mountain lake spanning three displays](docs/nordic-dark.png)
+Describe the scene you want across your monitors. Select a theme name to see its three-screen layout and color palette.
 
-> Create a Nordic Night theme across my three monitors. Show me the light and dark previews before applying anything.
+**[Binary Dusk](docs/themes/binary-dusk-preview.png)**
 
-See [how the preview works](https://johannesbertens.github.io/macos-skills/cli/appearance.html) or compare [ten color studies](https://johannesbertens.github.io/macos-skills/theme-studies.html).
+![A pair of suns setting over a pixel-art desert with starships overhead](docs/themes/binary-dusk.png)
+
+**[Spring Blossom Lake](docs/themes/spring-blossom-lake-preview.png)**
+
+![Pink cherry trees framing a lake, a red train and a snowcapped mountain](docs/themes/spring-blossom-lake.png)
+
+**[Afterlight 09](docs/themes/afterlight-09-preview.png)**
+
+![A rainy city skyline in cyan and magenta reflected in the water](docs/themes/afterlight-09.png)
+
+These custom themes are examples. See the [Appearance walkthrough](https://johannesbertens.github.io/macos-skills/cli/appearance.html) to preview the bundled theme or explore [ten color studies](https://johannesbertens.github.io/macos-skills/theme-studies.html).
 
 ## Install
 
