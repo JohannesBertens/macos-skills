@@ -1,5 +1,6 @@
 """Exercise the CLI against private files and a simulated desktop."""
 
+import plistlib
 import tempfile
 import unittest
 from contextlib import redirect_stdout
@@ -313,6 +314,44 @@ class Desktop(unittest.TestCase):
         self.cli("undo")
         self.assertEqual(self.state, self.original)
 
+    def test_apple_terminal_profile(self):
+        def components(profile, key):
+            archive = plistlib.loads(profile[key])
+            return list(map(float, archive["$objects"][1]["NSComponents"].split()))
+
+        args = ("sample", "--apps", "apple-terminal")
+        path = cli.packages.app_paths(cli.HOME)["terminal"]
+        # A shared RGB value must not make the cursor translucent.
+        cli.save(self.theme, dict(cli.read(self.theme), terminalColors={"cursor": "#112233"}))
+        preview = self.cli("terminals", "preview", *args)
+        self.assertIn("82% opacity (18% transparency)", preview)
+        self.assertIn("Fallback ANSI 0–15", preview)
+        self.assertIn("macOS controls title bar and tab bar colors", preview)
+        self.assertFalse(path.exists())
+        self.cli("terminals", "apply", *args)
+        original = path.read_bytes()
+        profile = plistlib.loads(original)
+        self.assertEqual(sum(k.startswith("ANSI") for k in profile), 16)
+        self.assertAlmostEqual(components(profile, "BackgroundColor")[-1], 0.82)
+        for key in profile:
+            if key.endswith("Color") and key != "BackgroundColor":
+                self.assertEqual(components(profile, key)[-1], 1)
+        self.assertIn("PASS", self.cli("terminals", "verify", *args))
+        cli.save(
+            self.theme,
+            dict(cli.read(self.theme), appleTerminalOpacity=80, ansi=["#FF0000"] * 16),
+        )
+        self.cli("theme", "apply", *args, "--no-refresh")
+        profile = plistlib.loads(path.read_bytes())
+        self.assertAlmostEqual(components(profile, "BackgroundColor")[-1], 0.8)
+        self.assertEqual(components(profile, "ANSIBrightWhiteColor"), [1, 0, 0, 1])
+        self.cli("undo", "--no-refresh")
+        self.assertEqual(path.read_bytes(), original)
+        with patch.object(cli.terminals.subprocess, "run", side_effect=PermissionError):
+            with self.assertRaises(PermissionError):
+                self.cli("terminals", "apply", *args)
+        self.assertEqual(path.read_bytes(), original)
+
     def test_all_terminals_roundtrip(self):
         apps = list(cli.terminals.BUNDLES)
         found = {app: {"installed": True, "running": False} for app in apps}
@@ -396,6 +435,7 @@ class Desktop(unittest.TestCase):
             {"ansi": ["#AABBCC"] * 15},
             {"terminalColors": {"cursor": "bad\ninclude file"}},
             {"kittyExtended": []},
+            *({"appleTerminalOpacity": v} for v in (True, -1, 101, 0.2, "80")),
             {"apps": ["all-terminals"]},
         ):
             with self.assertRaises(ValueError):

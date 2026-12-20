@@ -147,7 +147,9 @@ For older themes the CLI checks the theme and asset names for cues and falls bac
 
 Run `macos-appearance terminals list` to discover apps, then `macos-appearance terminals preview nordic-night --apps kitty` to inspect changes independently of the desktop. Use `--apps all-terminals` to include detected terminals. Review `terminals apply nordic-night --apps kitty --dry-run` before removing the dry-run flag. Use `terminals verify nordic-night --apps kitty` to check files.
 
-Kitty can use all 256 indexed colors. Ghostty and cmux share configuration. For iTerm2, Apple Terminal, Warp and complex WezTerm configurations, follow the reported profile import or selection steps. Verification covers files, so confirm the active profile in the app. See [terminal selection and colors](skills/macos/references/appearance.md#terminal-selection-and-colors).
+For **Apple Terminal**, add `--apps terminal` to preview and apply. The exported profile includes all 16 ANSI colors and defaults to **82% background opacity** (18% transparency). For a fully opaque background use `"appleTerminalOpacity": 100` in theme.json. [Import the updated profile](skills/macos/references/appearance.md#apple-terminal-activation) in Terminal and test a new window. The CLI leaves your default and startup profiles unchanged. macOS controls the title bar and tab bar colors. See [terminal headers](skills/macos/references/appearance.md#terminal-headers) for the options in Terminal and Kitty.
+
+Kitty can use all 256 indexed colors. Ghostty and cmux share configuration. For iTerm2, Warp and complex WezTerm configurations, follow the reported profile import or selection steps. Verification covers files, so confirm the active profile in the app. See [terminal selection and colors](skills/macos/references/appearance.md#terminal-selection-and-colors).
 
 ### Native power CLI
 

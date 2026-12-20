@@ -215,6 +215,7 @@ def validate(manifest: dict, directory: Path) -> dict:
             "palette",
             "ansi",
             "terminalColors",
+            "appleTerminalOpacity",
             "kittyExtended",
             "apps",
             "screenSaverSeconds",
@@ -257,6 +258,9 @@ def validate(manifest: dict, directory: Path) -> dict:
                 require(type(value) is bool, "Use a boolean for Dock " + key)
     if "palette" in manifest:
         _palette(manifest["palette"])
+    if "appleTerminalOpacity" in manifest:
+        opacity = manifest["appleTerminalOpacity"]
+        require(type(opacity) is int and 0 <= opacity <= 100, "Expected appleTerminalOpacity 0–100")
     if "terminalColors" in manifest:
         validate_overrides(manifest["terminalColors"])
     if "kittyExtended" in manifest:
@@ -547,7 +551,8 @@ def receipt(root, path, content):
 
 
 def app_plan(
-    apps: list, palette: list, home: Path, ansi=None, root=None, overrides=None, extended=None
+    apps: list, palette: list, home: Path, ansi=None, root=None, overrides=None, extended=None,
+    apple_opacity=terminals.APPLE_OPACITY,
 ) -> list:
     """Prepare reversible edits from typed color data without running config code."""
     _apps(apps)
@@ -592,7 +597,7 @@ def app_plan(
                 )
         else:
             generated = True
-            after = terminals.profile(app, colors, ansi)
+            after = terminals.profile(app, colors, ansi, apple_opacity)
         if before == after:
             continue
         if generated and before is not None:

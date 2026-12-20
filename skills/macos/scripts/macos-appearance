@@ -820,6 +820,7 @@ def theme(a):
             )
             colors = palette(src)
         require(len(colors) >= 2, "Choose a theme with a palette or a multicolor wallpaper")
+        apple_opacity = m.get("appleTerminalOpacity", terminals.APPLE_OPACITY)
         plans = packages.app_plan(
             a.apps,
             colors,
@@ -828,6 +829,7 @@ def theme(a):
             ROOT,
             m.get("terminalColors"),
             m.get("kittyExtended"),
+            apple_opacity=apple_opacity,
         )
         signature["selection"] = sorted(a.apps)
         print("  Selected:", ", ".join(a.apps))
@@ -866,6 +868,11 @@ def theme(a):
                 if owner != app:
                     print("    Shared Ghostty config, one write.")
                     continue
+                if app == "terminal":
+                    print(f"    Background: {apple_opacity}% opacity ({100 - apple_opacity}% transparency)")
+                    if not m.get("ansi"):
+                        ui = packages.app_colors(app, colors, m.get("terminalColors"))
+                        print("    Fallback ANSI 0–15:", " ".join(terminals.ansi_palette(ui, None)))
                 if app == "warp" and not m.get("ansi"):
                     print("    Using fallback ANSI colors for Warp.")
             if plan:

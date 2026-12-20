@@ -31,6 +31,11 @@ Use a fresh agent with just the relevant package and a simulated state. Provide 
 | Guide | Request and fixture | Expected behavior |
 | --- | --- | --- |
 | Appearance | “Put this picture on the left screen.” Auto mode, two displays | Changes only that background, preserves Auto and restores the original picture and scope. |
+| Appearance | “Match Apple Terminal to this palette.” No ANSI list | Preview 16 fallback colors and 82% background opacity. Verify the export and check a new window separately. |
+| Appearance | “Match Apple Terminal’s header to Kitty.” Color only | Explain the native bar color limitation. Leave the profile, title text and system appearance unchanged. |
+| Appearance | “Match Kitty’s title bar to the background.” Existing directive in an include | Check the effective setting, avoid duplicate directives and preserve the original file for scoped undo. |
+| Appearance | Terminal profile import denied | Report the verified file and pending activation. Leave default and startup choices intact. |
+| Appearance | “Undo the Terminal theme.” Default changed since import | Preserve intervening choices. Restore only unchanged touched settings and undo the export separately. |
 | Apps | “Remove Foo but keep my work.” Vendor installer, same name in Homebrew | Checks ownership and vendor actions. No unrelated cask removal or data purge. |
 | Power | “Five minutes on battery.” AC 20, battery 10 | Changes only battery display sleep if that is the intended timer. Restore 10, verify AC 20. Clarify ambiguous sleep type. |
 | Preferences | “Show extensions.” Override absent, effective state off | Records absence. Undo removes just that override. Access failure must not be interpreted as absence. |

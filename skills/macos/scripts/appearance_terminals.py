@@ -20,6 +20,7 @@ BUNDLES = {
 }
 SHARED = {"ghostty", "cmux"}
 NAME = "macos-appearance"
+APPLE_OPACITY = 82  # Terminal uses opacity percent, inverse of transparency.
 GUID = "7a74f030-916f-4d58-ae4c-c45b7e5dfac3"
 ANSI = "black red green yellow blue magenta cyan white".split()
 ALIAS = {"apple-terminal": "terminal", "iterm": "iterm2"}
@@ -28,7 +29,11 @@ HINTS = {
     "ghostty": "Reload Ghostty with Command-Shift-comma. cmux can share this file.",
     "cmux": "Reload cmux with Command-Shift-comma. Ghostty can share this file.",
     "iterm2": "Select macos-appearance from iTerm2 Profiles. Existing defaults stay intact.",
-    "terminal": "Import macos-appearance.terminal in Terminal > Settings > Profiles, then select it. Undo covers the file only.",
+    "terminal": (
+        "Import the latest macos-appearance.terminal in Terminal > Settings > Profiles. "
+        "Test in a new window. macOS controls title bar and tab bar colors. "
+        "Default and General > On startup are separate. Undo covers the file only."
+    ),
     "warp": "Choose macos-appearance under Warp Settings > Appearance > Themes.",
     "wezterm": "WezTerm normally reloads its config automatically.",
 }
@@ -151,7 +156,7 @@ def rgb(color):
 def ansi_palette(colors, ansi):
     if ansi:
         return ansi
-    # Warp requires both ANSI rows even when the input only defines UI colors.
+    # Supply both ANSI rows for palette-only Apple Terminal and Warp profiles.
     bg, fg = colors["background"], colors["foreground"]
     dark = sum(rgb(bg)) < sum(rgb(fg))
     return (
@@ -195,7 +200,7 @@ def ansi_palette(colors, ansi):
     )
 
 
-def profile(app, colors, ansi):
+def profile(app, colors, ansi, apple_opacity=APPLE_OPACITY):
     bg, fg, cursor = colors["background"], colors["foreground"], colors["cursor"]
     if app == "iterm2":
 
@@ -225,12 +230,12 @@ def profile(app, colors, ansi):
             "CursorColor": cursor,
             "SelectionColor": colors["selection_background"],
         }
-        for i, v in enumerate(ansi or []):
+        for i, v in enumerate(ansi_palette(colors, ansi)):
             fields["ANSI" + ("Bright" if i >= 8 else "") + ANSI[i % 8].title() + "Color"] = v
         helper = Path(__file__).with_name("appearance-colors.swift")
         proc = subprocess.run(
             ["/usr/bin/swift", str(helper)],
-            input=json.dumps(sorted(set(fields.values()))),
+            input=json.dumps({"fields": fields, "opacity": apple_opacity}),
             capture_output=True,
             text=True,
             timeout=60,
@@ -243,7 +248,7 @@ def profile(app, colors, ansi):
             for k, v in json.loads(proc.stdout).items()
         }
         return plistlib.dumps(
-            {"name": NAME, "type": "Window Settings", **{k: archives[v] for k, v in fields.items()}}
+            {"name": NAME, "type": "Window Settings", **archives}
         ).decode()
     if app == "warp":
         details = "darker" if sum(rgb(bg)) < sum(rgb(fg)) else "lighter"
