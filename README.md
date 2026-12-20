@@ -4,7 +4,7 @@ Ask your agent to adjust your Mac in everyday language. Start with “What keeps
 
 Install [one macos skill](skills/macos/SKILL.md) and describe the outcome you want. The agent picks from twelve built-in guides, combines related changes, checks the results and gives you one set of undo steps. Installing the skill leaves macOS settings unchanged.
 
-[Preview](#native-appearance-cli) · [Contribute](CONTRIBUTE.md) · [MIT](LICENSE) · [Capabilities](#capabilities) · [Install](#install) · [Use it](#use-it) · [Troubleshooting](#troubleshooting) · [Evidence and limitations](RESEARCH.md)
+[Preview](#native-appearance-cli) · [Contribute](CONTRIBUTING.md) · [MIT](LICENSE) · [Capabilities](#capabilities) · [Install](#install) · [Use it](#use-it) · [Troubleshooting](#troubleshooting) · [Evidence and limitations](RESEARCH.md)
 
 ## Capabilities
 
@@ -226,7 +226,7 @@ The main package, its twelve guides and the optional DisplayLink package passed 
 
 ## Contributing
 
-[Open an issue](https://github.com/JohannesBertens/macos-skills/issues/new) or [send a pull request](https://github.com/JohannesBertens/macos-skills/compare). No prior issue is needed. See [CONTRIBUTE.md](CONTRIBUTE.md) for examples, testing and privacy guidance.
+[Open an issue](https://github.com/JohannesBertens/macos-skills/issues/new) or [send a pull request](https://github.com/JohannesBertens/macos-skills/compare). No prior issue is needed. See [CONTRIBUTING.md](CONTRIBUTING.md) for examples, testing and privacy guidance.
 
 ## License
 
