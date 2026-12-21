@@ -19,6 +19,10 @@ Start with “Show me what you’d change first” for a preview. After a change
 
 ## Preview a desktop theme
 
+**[Watch how to create a theme and switch between themes on YouTube](https://youtu.be/PNRJdFX4FZU)**
+
+[![Play the macOS theme walkthrough](https://i.ytimg.com/vi/PNRJdFX4FZU/mqdefault.jpg)](https://youtu.be/PNRJdFX4FZU)
+
 Describe the scene you want across your monitors. Select a theme name to see its three-screen layout and color palette.
 
 **[Binary Dusk](docs/themes/binary-dusk-preview.png)**

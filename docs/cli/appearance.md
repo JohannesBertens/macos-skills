@@ -7,6 +7,8 @@ nav_order: 1
 
 # Appearance
 
+{% include theme-video.html %}
+
 **One-line theme prompt** — “Use macos to create the full [theme name] theme.”
 
 The [full theme template](https://github.com/JohannesBertens/macos-skills/blob/main/skills/macos/references/appearance.md#full-theme-template) follows your chosen design, previews it across your displays and waits for approval. Add “with [app]” for matching app colors. From a checkout without an installed skill, replace “macos” with the path to `skills/macos/SKILL.md`.

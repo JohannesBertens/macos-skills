@@ -37,6 +37,8 @@ Some requests need System Settings or a check only you can make, such as confirm
 
 ## Preview a desktop theme
 
+{% include theme-video.html %}
+
 Try “Design a pixel-art panorama for my three screens. Show me the preview before applying anything.”
 
 Select a theme name to see its three-screen layout and color palette.
